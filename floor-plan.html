@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dce6f7">
+  <meta name="color-scheme" content="light">
+  <title>The Santa Village — Floor Plan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      color-scheme: light !important;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .floor-note {
+      margin: 8px 0 18px;
+    }
+
+    .floor-card {
+      background: #fffdf4;
+      padding: clamp(6px, 2vw, 16px);
+      border: 1px solid #9a8b81;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(70,95,140,.12);
+    }
+
+    .floor-preview {
+      display: block;
+      position: relative;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .floor-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .floor-tip {
+      text-align: center;
+      color: #756a67;
+      font-size: 18px;
+      margin: 10px 0 16px;
+    }
+
+    /* BUTTONS BELOW MAP */
+
+    .floor-finder {
+      margin: 22px 0 12px;
+    }
+
+    .floor-finder h3 {
+      margin: 0 0 5px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .floor-finder p {
+      text-align: center;
+      margin: 0 0 12px;
+      color: #756a67;
+      font-size: 19px;
+    }
+
+    .floor-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .floor-choice,
+    .floor-action {
+      appearance: none;
+      font: inherit;
+      font-size: 19px;
+      line-height: 1.1;
+      padding: 10px 15px;
+      color: #302522;
+      background: #fff9e0;
+      border: 1px solid #ab9789;
+      border-radius: 28px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .floor-choice:hover,
+    .floor-choice:focus-visible,
+    .floor-action:hover,
+    .floor-action:focus-visible {
+      background: #f6d3cc;
+    }
+
+    .floor-choice.active {
+      background: #f4d19e;
+      border-color: #a66d31;
+      box-shadow: 0 0 0 2px rgba(255,188,69,.22);
+    }
+
+    .floor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 4px;
+    }
+
+    .floor-status {
+      margin: 14px 0 0;
+      min-height: 1.5em;
+      font-size: 21px;
+      text-align: center;
+      color: #a64b34;
+    }
+
+    /* GLOW EFFECT */
+
+    .floor-glow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .floor-glow {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+
+      opacity: 0;
+      visibility: hidden;
+
+      background: radial-gradient(
+        ellipse,
+        rgba(255,251,173,.95) 0%,
+        rgba(255,223,100,.78) 35%,
+        rgba(255,185,40,.38) 63%,
+        transparent 83%
+      );
+
+      box-shadow:
+        0 0 17px 7px rgba(255,201,60,.45),
+        0 0 35px 12px rgba(255,222,89,.24);
+
+      mix-blend-mode: multiply;
+      transition: opacity .25s ease;
+    }
+
+    .floor-glow.active {
+      visibility: visible;
+      opacity: 1;
+      animation: floor-pulse 1.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes floor-pulse {
+      from {
+        opacity: .55;
+        filter: brightness(.95);
+      }
+      to {
+        opacity: 1;
+        filter: brightness(1.3);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floor-glow.active {
+        animation: none;
+      }
+    }
+
+    /* FULLSCREEN MAP */
+
+    .floor-modal[hidden] {
+      display: none !important;
+    }
+
+    .floor-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      background: #dce6f7;
+      color: #302522;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .floor-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #fff9e0;
+      border-bottom: 1px solid #a89a8d;
+    }
+
+    .floor-modal-top strong {
+      font-family: Gaegu, cursive;
+      font-size: 26px;
+    }
+
+    .floor-modal-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .floor-modal-controls button {
+      font: inherit;
+      color: #302522;
+      background: #fffdf4;
+      border: 1px solid #ab9789;
+      border-radius: 10px;
+      padding: 5px 11px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+
+    .floor-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      touch-action: none;
+      background: #edf3fa;
+      cursor: grab;
+    }
+
+    .floor-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .floor-canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: center;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .floor-canvas img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .floor-modal-bottom {
+      flex: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      background: #fffdf4;
+      border-top: 1px solid #bcb2a8;
+    }
+
+    .floor-modal-bottom .floor-choice {
+      padding: 7px 11px;
+      font-size: 16px;
+    }
+
+    body.floor-locked {
+      overflow: hidden;
+    }
+
+    @media (max-width: 700px) {
+      .floor-modal-top strong {
+        font-size: 20px;
+      }
+
+      .floor-modal-controls button {
+        min-height: 36px;
+        padding: 4px 8px;
+      }
+
+      .floor-choice {
+        font-size: 17px;
+        padding: 8px 11px;
+      }
+
+      .floor-modal-bottom .floor-choice {
+        font-size: 14px;
+        padding: 6px 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN NAVIGATION -->
+
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="activities.html">Activities</a>
+    <a href="booths.html">Booths</a>
+    <a href="floor-plan.html" aria-current="page">Floor plan</a>
+    <a href="committee.html">Committee</a>
+    <a href="stage.html">Stage</a>
+    <a href="merch.html">Sponsor</a>
+    <a href="lucky-draw.html">Lucky draw</a>
+    <a href="rules.html">Rules</a>
+  </nav>
+
+  <main>
+
+    <section class="slide stars" id="plan">
+
+      <h2>
+        Floor plan
+
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M10 20L37 12 63 20 90 12V80L63 88 37 80 10 88Z"
+            fill="#d3e2f6"
+            stroke="#6a5850"
+            stroke-width="2"
+          />
+          <path
+            d="M37 12V80M63 20V88"
+            fill="none"
+            stroke="#6a5850"
+            stroke-width="2"
+            stroke-dasharray="3 5"
+          />
+          <circle cx="76" cy="43" r="6" fill="#cf5a4b"/>
+        </svg>
+      </h2>
+
+      <p class="floor-note">
+        Block A, Heritage Hall. Choose a location below to make it glow on the map.
+      </p>
+
+      <!-- ORIGINAL FLOOR PLAN -->
+
+      <div class="floor-card">
+
+        <button
+          class="floor-preview"
+          type="button"
+          id="floor-open"
+          aria-label="Open the floor plan fullscreen"
+        >
+          <img
+            src="images/floorplan-new.webp"
+            width="961"
+            height="791"
+            alt="Floor plan of The Santa Village event showing games, workshops, food, photos and gift collection"
+            fetchpriority="high"
+            decoding="async"
+          >
+
+          <span
+            class="floor-glow-layer"
+            id="floor-preview-glow"
+            aria-hidden="true"
+          ></span>
+        </button>
+
+      </div>
+
+      <p class="floor-tip">
+        ✦ Select a booth below · Tap map to enlarge ✦
+      </p>
+
+      <!-- BOOTH SELECTION BUTTONS -->
+
+      <div class="floor-finder">
+        <h3>✦ Find Your Festive Spot ✦</h3>
+
+        <p>Tap a button to illuminate its position.</p>
+
+        <div class="floor-buttons" id="floor-buttons"></div>
+
+        <p
+          class="floor-status"
+          id="floor-status"
+          aria-live="polite"
+        >
+          Choose a location to highlight ✧
+        </p>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+
+      <div class="floor-actions">
+
+        <button
+          class="floor-action"
+          type="button"
+          id="floor-fullscreen"
+        >
+          ⛶ View Fullscreen
+        </button>
+
+        <a
+          class="floor-action"
+          href="images/floorplan-new.webp"
+          download="SantaVillage-FloorPlan.webp"
+        >
+          ↓ Save Floor Plan
+        </a>
+
+        <button
+          class="floor-action"
+          type="button"
+          id="floor-clear"
+        >
+          ✕ Clear Highlight
+        </button>
+
+      </div>
+
+    </section>
+
+    
+<div class="band page-pager">
+  <a href="rules.html">← Rules</a>
+  <span class="bt">The Santa Village</span>
+  <a href="activities.html">Activities &amp; Schedule →</a>
+</div>
+
+
+  </main>
+
+  <footer>
+    <div class="script">Merry Christmas</div>
+    <p>See you under the clock.</p>
+    <a href="index.html" class="footer-home">
+      BACK TO HOME ↑
+    </a>
+  </footer>
+
+  <!-- FULLSCREEN VIEWER -->
+
+  <div
+    class="floor-modal"
+    id="floor-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Fullscreen floor plan"
+    hidden
+  >
+
+    <div class="floor-modal-top">
+
+      <strong>✦ The Santa Village Map</strong>
+
+      <div class="floor-modal-controls">
+        <button type="button" id="floor-minus" aria-label="Zoom out">−</button>
+        <button type="button" id="floor-plus" aria-label="Zoom in">+</button>
+        <button type="button" id="floor-reset">Reset</button>
+        <button type="button" id="floor-close" aria-label="Close map">✕</button>
+      </div>
+
+    </div>
+
+    <div class="floor-viewport" id="floor-viewport">
+
+      <div class="floor-canvas" id="floor-canvas">
+
+        <img
+          src="images/floorplan-new.webp"
+          width="961"
+          height="791"
+          alt="Enlarged The Santa Village floor plan"
+          draggable="false"
+        >
+
+        <span
+          class="floor-glow-layer"
+          id="floor-modal-glow"
+          aria-hidden="true"
+        ></span>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTONS ALSO AVAILABLE IN FULLSCREEN -->
+
+    <div
+      class="floor-modal-bottom"
+      id="floor-modal-buttons"
+      aria-label="Select a location to highlight"
+    ></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /*
+       * BOOTH POSITIONS
+       * Coordinates are percentages of original 961x791 map.
+       */
+
+      const places = [
+        {
+          id: "diy",
+          name: "DIY Booth",
+          icon: "🎨",
+          x: 44.745, y: 40.455, w: 11, h: 14
+        },
+        {
+          id: "game",
+          name: "Game Booth",
+          icon: "🎯",
+          x: 59.938, y: 40.455, w: 11, h: 14
+        },
+        {
+          id: "gift",
+          name: "Gift Store",
+          icon: "🎁",
+          x: 65.973, y: 73.325, w: 9, h: 11
+        },
+        {
+          id: "food",
+          name: "Food Booth",
+          icon: "🍧",
+          x: 37.981, y: 63.843, w: 10, h: 7
+        },
+        {
+          id: "dining",
+          name: "Dining Area",
+          icon: "🍽️",
+          x: 72.320, y: 43.363, w: 10, h: 19
+        },
+        {
+          id: "mail",
+          name: "Mail Box",
+          icon: "💌",
+          x: 51.717, y: 66.625, w: 8, h: 10
+        },
+        {
+          id: "merch",
+          name: "Sponsors",
+          icon: "🛍️",
+          x: 61.394, y: 64.475, w: 10, h: 7
+        },
+        {
+          id: "ticket",
+          name: "Ticket Redemption",
+          icon: "🎟️",
+          x: 55.983, y: 83.439, w: 19, h: 7
+        },
+        {
+          id: "photo",
+          name: "Photo Spot",
+          icon: "📷",
+          x: 71.592, y: 69.279, w: 8, h: 9
+        },
+        {
+          id: "tree",
+          name: "Christmas Tree",
+          icon: "🎄",
+          x: 51.197, y: 92.920, w: 9, h: 12
+        }
+      ];
+
+      const $ = id => document.getElementById(id);
+
+      const previewLayer = $("floor-preview-glow");
+      const modalLayer = $("floor-modal-glow");
+      const buttons = $("floor-buttons");
+      const modalButtons = $("floor-modal-buttons");
+      const status = $("floor-status");
+      const modal = $("floor-modal");
+      const viewport = $("floor-viewport");
+      const canvas = $("floor-canvas");
+
+      let active = null;
+      let returnFocus = null;
+
+      /* GENERATE GLOW SPOTS AND BUTTONS */
+
+      places.forEach(place => {
+
+        [previewLayer, modalLayer].forEach(layer => {
+
+          const spot = document.createElement("span");
+
+          spot.className = "floor-glow";
+          spot.dataset.place = place.id;
+
+          spot.style.cssText = `
+            --x:${place.x}%;
+            --y:${place.y}%;
+            --w:${place.w}%;
+            --h:${place.h}%;
+          `;
+
+          layer.appendChild(spot);
+        });
+
+        [buttons, modalButtons].forEach(layer => {
+
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.className = "floor-choice";
+          button.dataset.place = place.id;
+
+          button.textContent = `${place.icon} ${place.name}`;
+
+          button.setAttribute("aria-pressed", "false");
+
+          button.addEventListener("click", () => {
+            select(active === place.id ? null : place.id);
+          });
+
+          layer.appendChild(button);
+        });
+
+      });
+
+      /* SELECT AND HIGHLIGHT BOOTH */
+
+      function select(id) {
+
+        active = id;
+
+        document.querySelectorAll(".floor-glow").forEach(spot => {
+          spot.classList.toggle(
+            "active",
+            spot.dataset.place === id
+          );
+        });
+
+        document.querySelectorAll(".floor-choice").forEach(button => {
+
+          const selected = button.dataset.place === id;
+
+          button.classList.toggle("active", selected);
+          button.setAttribute("aria-pressed", String(selected));
+
+        });
+
+        const found = places.find(place => place.id === id);
+
+        status.textContent = found
+          ? `✦ ${found.name} is glowing on the map ✦`
+          : "Choose a location to highlight ✧";
+
+        if (!modal.hidden && found && zoom > 1) {
+          tx = -(found.x / 100 - .5) * baseW * zoom;
+          ty = -(found.y / 100 - .5) * baseH * zoom;
+          render();
+        }
+      }
+
+      $("floor-clear").addEventListener("click", () => {
+        select(null);
+      });
+
+      /* FULLSCREEN ZOOM */
+
+      const original = { w: 961, h: 791 };
+      const pointers = new Map();
+
+      let baseW = 0;
+      let baseH = 0;
+      let zoom = 1;
+      let tx = 0;
+      let ty = 0;
+      let dragX = 0;
+      let dragY = 0;
+      let pinchDistance = 0;
+
+      const clamp = (value, min, max) => {
+        return Math.max(min, Math.min(max, value));
+      };
+
+      function render() {
+
+        const maxX = Math.max(
+          0,
+          (baseW * zoom - viewport.clientWidth) / 2
+        );
+
+        const maxY = Math.max(
+          0,
+          (baseH * zoom - viewport.clientHeight) / 2
+        );
+
+        tx = clamp(tx, -maxX, maxX);
+        ty = clamp(ty, -maxY, maxY);
+
+        canvas.style.transform = `
+          translate(
+            calc(-50% + ${tx}px),
+            calc(-50% + ${ty}px)
+          )
+          scale(${zoom})
+        `;
+      }
+
+      function fit() {
+
+        if (modal.hidden) return;
+
+        const scale = Math.min(
+          viewport.clientWidth / original.w,
+          viewport.clientHeight / original.h
+        );
+
+        baseW = original.w * scale;
+        baseH = original.h * scale;
+
+        canvas.style.width = `${baseW}px`;
+        canvas.style.height = `${baseH}px`;
+
+        render();
+      }
+
+      function changeZoom(value) {
+        zoom = clamp(value, 1, 6);
+        render();
+      }
+
+      function openMap() {
+
+        returnFocus = document.activeElement;
+
+        modal.hidden = false;
+        document.body.classList.add("floor-locked");
+
+        zoom = 1;
+        tx = 0;
+        ty = 0;
+
+        fit();
+
+        $("floor-close").focus();
+      }
+
+      function closeMap() {
+
+        modal.hidden = true;
+        document.body.classList.remove("floor-locked");
+
+        pointers.clear();
+        pinchDistance = 0;
+
+        if (returnFocus && returnFocus.focus) {
+          returnFocus.focus();
+        }
+      }
+
+      $("floor-open").addEventListener("click", openMap);
+      $("floor-fullscreen").addEventListener("click", openMap);
+      $("floor-close").addEventListener("click", closeMap);
+
+      $("floor-plus").addEventListener("click", () => {
+        changeZoom(zoom * 1.35);
+      });
+
+      $("floor-minus").addEventListener("click", () => {
+        changeZoom(zoom / 1.35);
+      });
+
+      $("floor-reset").addEventListener("click", () => {
+        zoom = 1;
+        tx = 0;
+        ty = 0;
+        render();
+      });
+
+      window.addEventListener("resize", fit);
+
+      window.addEventListener("keydown", event => {
+
+        if (!modal.hidden && event.key === "Escape") {
+          closeMap();
+        }
+
+      });
+
+      /* MOUSE WHEEL ZOOM */
+
+      viewport.addEventListener("wheel", event => {
+
+        event.preventDefault();
+
+        const factor = event.deltaY < 0
+          ? 1.15
+          : 1 / 1.15;
+
+        changeZoom(zoom * factor);
+
+      }, { passive: false });
+
+      /* TOUCH DRAG AND PINCH ZOOM */
+
+      function distance() {
+
+        const points = [...pointers.values()];
+
+        if (points.length < 2) return 0;
+
+        return Math.hypot(
+          points[0].x - points[1].x,
+          points[0].y - points[1].y
+        );
+      }
+
+      viewport.addEventListener("pointerdown", event => {
+
+        if (event.button !== 0) return;
+
+        viewport.setPointerCapture(event.pointerId);
+
+        pointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        dragX = event.clientX;
+        dragY = event.clientY;
+
+        if (pointers.size === 2) {
+          pinchDistance = distance();
+        }
+      });
+
+      viewport.addEventListener("pointermove", event => {
+
+        if (!pointers.has(event.pointerId)) return;
+
+        pointers.set(event.pointerId, {
+          x: event.clientX,
+          y: event.clientY
+        });
+
+        if (pointers.size >= 2) {
+
+          const currentDistance = distance();
+
+          if (pinchDistance) {
+            zoom = clamp(
+              zoom * currentDistance / pinchDistance,
+              1,
+              6
+            );
+          }
+
+          pinchDistance = currentDistance;
+          render();
+
+        } else if (zoom > 1) {
+
+          tx += event.clientX - dragX;
+          ty += event.clientY - dragY;
+
+          dragX = event.clientX;
+          dragY = event.clientY;
+
+          render();
+        }
+      });
+
+      function endPointer(event) {
+
+        pointers.delete(event.pointerId);
+        pinchDistance = 0;
+
+        if (pointers.size === 1) {
+
+          const point = [...pointers.values()][0];
+
+          dragX = point.x;
+          dragY = point.y;
+        }
+      }
+
+      viewport.addEventListener("pointerup", endPointer);
+      viewport.addEventListener("pointercancel", endPointer);
+
+    })();
+  </script>
+
+</body>
+</html>

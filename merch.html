@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#dce6f7"><title>The Santa Village — Sponsors</title><link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+/* Christmas market sponsor wall: festive details, clean logo-only presentation. */
+#sponsors{position:relative;overflow:hidden}
+#sponsors:before,#sponsors:after{content:"✧     ❄        ✦       ❄      ✧";position:absolute;left:0;right:0;text-align:center;color:rgba(74,112,86,.22);font-size:17px;letter-spacing:24px;pointer-events:none}
+#sponsors:before{top:8px}
+#sponsors:after{bottom:8px}
+#sponsors .sponsor-kicker{text-align:center;margin:0 0 8px;color:#9a4d45;font-size:11px;font-weight:700;letter-spacing:4px}
+#sponsors .sponsor-kicker span{color:#b48a42;margin:0 8px}
+#sponsors h2{position:relative;text-align:center;color:#294b3b}
+#sponsors h2:after{content:"";display:block;width:116px;height:3px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#9b3f3d 0 33%,#d6b35d 33% 66%,#426b50 66%)}
+#sponsors>p{text-align:center;color:#74685b;margin:12px auto 28px}
+#sponsors .sponsor-garland{height:35px;max-width:580px;margin:0 auto 20px;display:flex;align-items:center;justify-content:space-around;position:relative;border-top:3px solid #54745a;border-radius:50% 50% 0 0}
+#sponsors .sponsor-garland:before,#sponsors .sponsor-garland:after{content:"";position:absolute;top:-5px;width:8px;height:8px;background:#54745a;border-radius:50%}
+#sponsors .sponsor-garland:before{left:0}#sponsors .sponsor-garland:after{right:0}
+#sponsors .garland-star{color:#b88b42;font-size:16px}
+#sponsors .garland-snow{color:#7f9eb4;font-size:15px}
+#sponsors .garland-bauble{width:11px;height:11px;border-radius:50%;display:inline-block;position:relative;box-shadow:inset -2px -2px 3px rgba(0,0,0,.18),0 2px 3px rgba(0,0,0,.08)}
+#sponsors .garland-bauble:before{content:"";position:absolute;left:4px;top:-4px;width:3px;height:4px;border:1px solid #b69a62;border-bottom:0}
+#sponsors .garland-bauble.red{background:#b94d48}
+#sponsors .garland-bauble.gold{background:#d5ad55}
+#sponsors .garland-bauble.green{background:#52765a}
+#sponsors .sponsor-tiers{display:grid;gap:34px;margin-top:28px}
+#sponsors .sponsor-tier{position:relative;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#sponsors .tier-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid rgba(68,92,69,.24)}
+#sponsors .tier-icon{display:inline-grid;place-items:center;width:25px;height:25px;color:#a44b43;font-size:18px}
+#sponsors .tier-heading h3{margin:0;color:#315641;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+#sponsors .tier-heading p{display:none}
+#sponsors .sponsor-slots{display:grid;align-items:center;justify-items:center;gap:24px}
+#sponsors .sponsor-card{min-width:0;width:100%;padding:0;margin:0;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+#sponsors .sponsor-card img{display:block;width:100%;height:auto;object-fit:contain;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 2px 1px rgba(45,57,43,.06))}
+#sponsors .sponsor-card h4{margin:0;color:#4a4038;font-size:15px;font-weight:500;line-height:1.35}
+#sponsors .sponsor-card small{display:block;margin-top:2px;font-size:12px;color:#8b7d6d;font-weight:400}
+#sponsors .diamond .tier-heading h3{color:#8c4b3e}
+#sponsors .diamond .tier-heading{border-bottom:2px solid rgba(174,119,65,.36)}
+#sponsors .diamond .sponsor-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;max-width:100%;margin:0 auto}
+#sponsors .diamond .sponsor-card img{max-width:285px;max-height:205px}
+#sponsors .diamond .sponsor-card h4{font-size:17px;font-weight:700;color:#493b34}
+#sponsors .platinum .tier-heading h3{color:#62717b}
+#sponsors .platinum .tier-heading{border-bottom:1.5px solid rgba(113,131,145,.32)}
+#sponsors .platinum .sponsor-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:760px;margin:0 auto}
+#sponsors .platinum .sponsor-card img{max-width:220px;max-height:155px}
+#sponsors .gold .tier-heading h3{color:#a17b32}
+#sponsors .gold .tier-heading{border-bottom:1.5px solid rgba(177,139,59,.32)}
+#sponsors .gold .sponsor-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:42px;max-width:680px;margin:0 auto}
+#sponsors .gold .sponsor-card img{max-width:175px;max-height:125px}
+#sponsors .classic .tier-heading h3{color:#55745a}
+#sponsors .classic .classic-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;margin:0;padding:0}
+#sponsors .classic .classic-list li{padding:0;background:transparent;border:0;border-radius:0;color:#6e665d;font-size:16px}
+#sponsors .special-thanks{margin-top:34px;padding:22px 0 0;border:0;border-top:1px dashed rgba(68,92,69,.28);border-radius:0;background:transparent}
+#sponsors .special-heading{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;margin-bottom:15px}
+#sponsors .special-heading>span{color:#a84d45;font-size:19px}
+#sponsors .special-heading h3{margin:0;color:#315641;font-size:21px;font-weight:700;letter-spacing:1px}
+#sponsors .special-heading p{display:none}
+#sponsors .thanks-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;list-style:none;margin:0;padding:0}
+#sponsors .thanks-list li{padding:0;border:0;border-radius:0;background:transparent;color:#77695d;font-size:14px}
+
+#sponsors .classic-sponsor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:center}
+#sponsors .classic-sponsor-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:8px 6px}
+#sponsors .classic-sponsor-card img{display:block;width:100%;height:125px;max-width:175px;object-fit:contain;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 2px 1px rgba(45,57,43,.05))}
+#sponsors .classic-sponsor-card h4{margin:0;color:#6e665d;font-size:14px;font-weight:500;line-height:1.4}
+@media(max-width:650px){
+ #sponsors .sponsor-tiers{gap:27px}
+ #sponsors .diamond .sponsor-slots{grid-template-columns:1fr;gap:20px}
+ #sponsors .diamond .sponsor-card img{max-width:245px;max-height:170px}
+ #sponsors .platinum .sponsor-slots,#sponsors .gold .sponsor-slots{gap:22px}
+ #sponsors .platinum .sponsor-card img{max-width:185px;max-height:135px}
+ #sponsors .gold .sponsor-card img{max-width:150px;max-height:110px}
+ #sponsors .sponsor-kicker{font-size:9px;letter-spacing:2px}
+ #sponsors .classic-sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ #sponsors .classic-sponsor-card img{height:115px;max-width:155px}
+}
+@media(max-width:390px){
+ #sponsors .platinum .sponsor-slots,#sponsors .gold .sponsor-slots{grid-template-columns:1fr}
+ #sponsors .platinum .sponsor-card img{max-width:210px}
+ #sponsors .gold .sponsor-card img{max-width:165px}
+ #sponsors .classic-sponsor-card img{height:105px}
+}
+
+/* Diamond sponsor messages: logo beside the greeting, never stacked beneath it. */
+#sponsors .diamond-wishes{display:grid;gap:0;margin-top:8px}
+#sponsors .diamond-wish-row{position:relative;display:grid;grid-template-columns:minmax(180px,30%) minmax(0,1fr);align-items:center;gap:30px;padding:26px 24px;border-bottom:1px solid rgba(166,135,91,.26);background:linear-gradient(100deg,rgba(255,255,255,.34),rgba(255,255,255,.08));}
+#sponsors .diamond-wish-row:first-child{border-top:1px solid rgba(166,135,91,.26)}
+#sponsors .diamond-wish-logo{min-height:150px;display:flex;align-items:center;justify-content:center;padding:8px 18px;border-right:1px solid rgba(166,135,91,.22)}
+#sponsors .diamond-wish-logo img{display:block;width:100%;max-width:230px;max-height:165px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(45,57,43,.06))}
+#sponsors .diamond-wish-copy{position:relative;padding:4px 28px 4px 0}
+#sponsors .wish-eyebrow{margin-bottom:7px;color:#a34e43;font-size:10px;font-weight:700;letter-spacing:2.5px}
+#sponsors .wish-eyebrow span{color:#b8954d;margin-left:5px}
+#sponsors .diamond-wish-copy h4{margin:0 0 9px;color:#315641;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.2px}
+#sponsors .diamond-wish-copy p{margin:0;color:#62594f;font-size:15px;line-height:1.85;letter-spacing:.15px}
+#sponsors .wish-snowflake{position:absolute;right:12px;top:13px;color:rgba(91,130,103,.42);font-size:22px}
+#sponsors .platinum .sponsor-slots{grid-template-columns:1fr;max-width:360px;margin:0 auto}
+#sponsors .platinum .sponsor-card img{max-width:225px;max-height:165px}
+@media(max-width:650px){
+  #sponsors .diamond-wish-row{grid-template-columns:1fr;gap:12px;padding:20px 12px}
+  #sponsors .diamond-wish-logo{min-height:0;padding:0 12px 14px;border-right:0;border-bottom:1px solid rgba(166,135,91,.22)}
+  #sponsors .diamond-wish-logo img{max-width:205px;max-height:135px}
+  #sponsors .diamond-wish-copy{padding:0 8px 8px}
+  #sponsors .diamond-wish-copy h4{font-size:18px}
+  #sponsors .diamond-wish-copy p{font-size:14px;line-height:1.75}
+  #sponsors .wish-snowflake{right:5px;top:4px}
+}
+
+/* Special Thanks is a distinct, visible closing feature beneath all sponsor tiers. */
+#sponsors .special-thanks{
+  display:block !important;
+  visibility:visible !important;
+  position:relative;
+  margin:42px 0 8px;
+  padding:26px 22px 20px;
+  border:1px solid rgba(174,137,73,.48);
+  border-top:1px solid rgba(174,137,73,.48);
+  border-radius:18px 18px 22px 22px;
+  background:linear-gradient(135deg,rgba(255,250,232,.98),rgba(244,239,218,.96));
+  box-shadow:0 8px 22px rgba(73,76,54,.08),inset 0 0 0 4px rgba(255,255,255,.45);
+  text-align:center;
+}
+#sponsors .thanks-top-decoration{margin:0 auto 10px;color:#a44c43;font-size:17px;letter-spacing:5px}
+#sponsors .special-heading{display:flex !important;align-items:center;justify-content:center;gap:14px;margin:0 0 20px;text-align:center}
+#sponsors .special-heading>span{display:inline-block;color:#b18a42;font-size:22px}
+#sponsors .special-heading h3{margin:0;color:#315641;font-size:25px;font-weight:700;letter-spacing:2px}
+#sponsors .special-heading p{display:block !important;margin:5px 0 0;color:#827365;font-size:13px}
+#sponsors .thanks-list{display:flex !important;flex-wrap:wrap;justify-content:center;gap:10px 12px;list-style:none;margin:0;padding:0}
+#sponsors .thanks-list li{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 15px;border:1px solid rgba(76,111,79,.25);border-radius:999px;background:rgba(255,255,255,.76);color:#53644f;font-size:14px;line-height:1.3}
+#sponsors .thanks-bottom-decoration{margin:20px 0 0;color:#a34e43;font-size:9px;font-weight:700;letter-spacing:3px}
+@media(max-width:650px){
+ #sponsors .special-thanks{margin-top:30px;padding:22px 13px 17px}
+ #sponsors .special-heading h3{font-size:22px}
+ #sponsors .thanks-list{gap:8px}
+ #sponsors .thanks-list li{font-size:13px;padding:7px 11px}
+ #sponsors .thanks-bottom-decoration{font-size:8px;letter-spacing:1.5px}
+}
+
+</style>
+</head><body><svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<filter height="110%" id="wob" width="110%" x="-5%" y="-5%"><feturbulence basefrequency=".03" numoctaves="2" result="n" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="n" result="d" scale="2.6"></fedisplacementmap><feturbulence basefrequency=".8" numoctaves="2" result="g" seed="3" type="fractalNoise"></feturbulence><fecolormatrix in="g" result="ga" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 1.6"></fecolormatrix><fecomposite in="d" in2="ga" operator="in"></fecomposite></filter><lineargradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9d0ec"></stop><stop offset=".6" stop-color="#e8f0f7"></stop><stop offset="1" stop-color="#fff5d6"></stop></lineargradient><clippath id="cl"><path d="M62 176C14 176 6 118 48 108C34 66 84 40 112 64C124 18 194 14 208 58C240 34 292 62 272 108C314 116 310 176 262 176z"></path></clippath>
+<symbol id="pine" viewbox="0 0 40 70"><path d="M20 2L34 28H27L38 48H25V68H15V48H2L13 28H6z" fill="currentColor"></path><path d="M20 8L12 28M20 30L9 46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"></path></symbol>
+<symbol id="scene" viewbox="0 0 320 200"><g clip-path="url(#cl)"><g filter="url(#wob)"><rect fill="url(#sky)" height="200" width="320"></rect>
+<g fill="#8fa8d0"><path d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8z" transform="translate(70 44)"></path><path d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8z" transform="translate(168 36) scale(.7)"></path><path d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8z" transform="translate(262 50) scale(.8)"></path></g>
+<path d="M-10 142Q70 112 150 132T330 120V210H-10z" fill="#d3e2b6"></path>
+<use height="52" href="#pine" style="color:#94b080" width="30" x="20" y="84"></use><use height="60" href="#pine" style="color:#7fa06b" width="34" x="46" y="78"></use><use height="62" href="#pine" style="color:#7fa06b" width="36" x="250" y="76"></use><use height="48" href="#pine" style="color:#94b080" width="28" x="282" y="90"></use><use height="46" href="#pine" style="color:#a6c08f" width="26" x="74" y="96"></use>
+<rect fill="#efe3bf" height="96" stroke="#8a7a60" stroke-width=".8" width="26" x="206" y="46"></rect><path d="M204 46L219 12L234 46z" fill="#c98f7a"></path><circle cx="219" cy="64" fill="#fffaf0" r="8" stroke="#8a7a60" stroke-width=".8"></circle><path d="M219 59v5l3 2" fill="none" stroke="#6a5850" stroke-width="1"></path><path d="M213 84h12M213 98h12M213 112h12" stroke="#b8a888" stroke-width="3"></path>
+<path d="M-10 160Q80 140 170 156T330 150V210H-10z" fill="#bcd29f"></path>
+<rect fill="#cf6a5a" height="44" width="26" x="104" y="108"></rect><rect fill="#f6efe0" height="30" width="18" x="108" y="114"></rect><path d="M117 114v30M108 124h18M108 134h18" stroke="#cf6a5a" stroke-width="1"></path><path d="M102 108Q117 100 132 108" fill="none" stroke="#a84a3c" stroke-width="2"></path>
+<path d="M146 142h40M148 150h36M150 150v10M182 150v10" fill="none" stroke="#8a6a52" stroke-width="2.5"></path><rect fill="#fffdf4" height="10" stroke="#8a7a60" stroke-width=".7" width="14" x="194" y="158"></rect><path d="M194 158l7 5 7-5" fill="none" stroke="#8a7a60" stroke-width=".7"></path>
+<g fill="#fff" opacity=".85"><circle cx="40" cy="70" r="1.6"></circle><circle cx="120" cy="58" r="1.4"></circle><circle cx="190" cy="80" r="1.6"></circle><circle cx="240" cy="40" r="1.4"></circle><circle cx="290" cy="80" r="1.6"></circle><circle cx="150" cy="100" r="1.4"></circle></g></g></g></symbol>
+<symbol id="stallic" viewbox="0 0 100 100"><path class="ln" d="M16 40V92M84 40V92"></path><path class="ln fr" d="M8 18h84l6 22H2z"></path><path class="ln fp" d="M24 18l-4 22M42 18l-2 22M58 18l2 22M76 18l4 22"></path><path class="ln fy" d="M16 66h68v26H16z"></path></symbol><symbol id="map" viewbox="0 0 100 100"><path class="ln fb" d="M10 20l27-8 26 8 27-8v68l-27 8-26-8-27 8z"></path><path class="ln" d="M37 12v68M63 20v68" stroke-dasharray="3 5"></path><path class="ln fr" d="M70 40q8-14 16 0q-8 14-16 0z"></path></symbol>
+<symbol id="crown" viewbox="0 0 100 100"><path class="ln fy" d="M14 76L8 30L32 50L50 20L68 50L92 30L86 76z"></path><path class="ln" d="M14 86H86"></path><circle class="ln fr" cx="50" cy="20" r="5"></circle><circle class="ln fr" cx="8" cy="30" r="4"></circle><circle class="ln fr" cx="92" cy="30" r="4"></circle></symbol><symbol id="palette" viewbox="0 0 100 100"><path class="ln fy" d="M50 10C24 10 8 30 10 54C12 78 34 90 52 88C64 87 60 76 68 72C80 66 94 70 92 50C90 26 72 10 50 10z"></path><circle class="ln fr" cx="34" cy="36" r="7"></circle><circle class="ln fb" cx="56" cy="28" r="7"></circle><circle class="ln fs" cx="76" cy="44" r="7"></circle><circle class="ln fk" cx="30" cy="62" r="7"></circle></symbol><symbol id="mega" viewbox="0 0 100 100"><path class="ln fr" d="M14 38H34L72 14V86L34 62H14z"></path><path class="ln" d="M24 62L30 88H44L40 66M82 36Q94 50 82 64"></path></symbol><symbol id="mic" viewbox="0 0 60 100"><rect class="ln fb" height="46" rx="12" width="24" x="18" y="6"></rect><path class="ln" d="M8 40Q8 68 30 68T52 40M30 68V90M16 92H44M18 24h24M18 34h24"></path></symbol>
+<symbol id="sp" viewbox="0 0 24 24"><path class="fm" d="M12 0Q13.2 10.8 24 12Q13.2 13.2 12 24Q10.8 13.2 0 12Q10.8 10.8 12 0z"></path></symbol>
+<symbol id="star" viewbox="0 0 24 24"><path class="ln" d="M12 2l2.8 6.6 7 .6-5.4 4.6 1.7 7-6.1-3.8-6.1 3.8 1.7-7L2.2 9.2l7-.6z"></path></symbol>
+<symbol id="bow" viewbox="0 0 60 40"><path class="ln fr" d="M30 20L5 5q-4 15 0 30zM30 20l25-15q4 15 0 30z"></path><circle class="ln fr" cx="30" cy="20" r="5"></circle><path class="ln" d="M28 24l-8 14M32 24l8 14"></path></symbol>
+<symbol id="scrib" viewbox="0 0 100 100"><rect class="fb" height="88" style="stroke:none" width="88" x="6" y="6"></rect><path class="ln" d="M22 60C8 32 50 10 76 24S96 74 60 82 14 68 30 40 74 28 72 56 42 66 46 48 66 44 62 56"></path></symbol>
+<symbol id="mac" viewbox="0 0 100 100"><path class="ln fk" d="M10 78C6 36 34 12 62 18C74 22 78 40 74 78z"></path><path class="ln fk" d="M82 24l8 2-14 54-9-2z"></path></symbol>
+<symbol id="blob" viewbox="0 0 100 100"><path class="ln fb" d="M14 86C8 42 22 14 50 14S92 42 86 86z"></path></symbol>
+<symbol id="mail" viewbox="0 0 100 80"><path class="ln fb" d="M8 12h84v58H8z"></path><path class="ln" d="M8 12l42 32 42-32M8 70l30-30M92 70L62 40"></path><path class="ln fr" d="M44 54q6-8 12 0q-6 10-12 0z"></path></symbol>
+<symbol id="booth" viewbox="0 0 100 150"><path class="ln fr" d="M16 28Q50 14 84 28V140H16z"></path><path class="ln fp" d="M26 44h48v78H26z"></path><path class="ln" d="M50 44v78M26 66h48M26 88h48M26 108h48"></path><rect class="ln fy" height="9" rx="3" width="40" x="30" y="30"></rect></symbol>
+<symbol id="clock" viewbox="0 0 100 100"><circle class="ln fy" cx="50" cy="50" r="40"></circle><path class="ln" d="M50 22v28l18 12M50 12v5M50 83v5M12 50h5M83 50h5"></path></symbol>
+<symbol id="gift" viewbox="0 0 100 100"><path class="ln fb" d="M12 42h76v50H12z"></path><path class="ln fr" d="M8 30h84v14H8zM44 30h12v62H44z"></path><path class="ln" d="M50 30Q34 6 30 20q-2 10 20 10M50 30Q66 6 70 20q2 10-20 10"></path></symbol>
+<symbol id="bauble" viewbox="0 0 100 100"><path class="ln" d="M50 8v14M30 36v-14M30 22Q40 8 50 22"></path><circle class="ln fr" cx="30" cy="62" r="22"></circle><circle class="ln fk" cx="68" cy="68" r="18"></circle><path class="ln" d="M20 52q6-10 16-8"></path></symbol>
+<symbol id="stars" viewbox="0 0 100 100"><g class="fm" style="fill:var(--ink)"><path d="M30 14l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z"></path><path d="M68 40l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"></path><path d="M34 62l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z"></path></g></symbol>
+<symbol id="flower" viewbox="0 0 100 100"><g class="ln fk"><ellipse cx="50" cy="26" rx="13" ry="22"></ellipse><ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(72 50 50)"></ellipse><ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(144 50 50)"></ellipse><ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(216 50 50)"></ellipse><ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(288 50 50)"></ellipse></g><circle class="ln fy" cx="50" cy="50" r="9"></circle></symbol>
+<symbol id="cherry" viewbox="0 0 100 100"><path class="ln" d="M52 12Q40 30 28 62M52 12Q64 34 70 62M52 12q14-2 22 6"></path><circle class="ln fr" cx="26" cy="72" r="17"></circle><circle class="ln fr" cx="70" cy="74" r="17"></circle></symbol>
+<symbol id="hour" viewbox="0 0 100 160"><path class="ln" d="M18 8h64M18 152h64"></path><path class="ln fb" d="M26 8C26 50 50 64 50 80C50 96 26 110 26 152H74C74 110 50 96 50 80C50 64 74 50 74 8z"></path><circle class="ln fy" cx="50" cy="30" r="14"></circle><path class="ln" d="M50 22v8l5 3"></path><circle class="ln fp" cx="38" cy="140" r="8"></circle><circle class="ln fp" cx="54" cy="138" r="9"></circle><circle class="ln fp" cx="64" cy="142" r="7"></circle></symbol><symbol id="note" viewbox="0 0 30 40"><path class="ln" d="M10 32V6l14-3v26"></path><ellipse class="ln fb" cx="7" cy="32" rx="6" ry="4.5"></ellipse><ellipse class="ln fb" cx="21" cy="29" rx="6" ry="4.5"></ellipse></symbol><symbol id="plane" viewbox="0 0 50 36"><path class="ln fb" d="M3 17L47 3 33 33 23 21zM23 21L47 3"></path></symbol><symbol id="apple" viewbox="0 0 80 80"><path class="ln fr" d="M40 22C26 10 8 22 12 44c3 18 16 32 28 28 12 4 25-10 28-28C72 22 54 10 40 22z"></path><path class="ln" d="M40 22q0-10 6-16"></path><path class="ln fs" d="M42 14q12-8 20 0q-10 8-20 0z"></path></symbol><symbol id="tree" viewbox="0 0 100 120"><path class="ln fs" d="M50 8l26 36H60l24 32H64l22 30H14l22-30H16l24-32H24z"></path><circle class="ln fr" cx="40" cy="62" r="5"></circle><circle class="ln fr" cx="62" cy="88" r="5"></circle></symbol>
+</svg><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="activities.html">Activities</a><a href="booths.html">Booths</a><a href="floor-plan.html">Floor plan</a><a href="committee.html">Committee</a><a href="stage.html">Stage</a><a href="merch.html">Sponsor</a><a href="lucky-draw.html">Lucky draw</a><a href="rules.html">Rules</a></nav>
+<main>
+<section class="slide cream" id="sponsors">
+<div class="sponsor-garland" aria-hidden="true">
+  <span class="garland-star">✦</span><span class="garland-bauble red"></span><span class="garland-snow">❄</span><span class="garland-bauble gold"></span><span class="garland-star">✧</span><span class="garland-bauble green"></span><span class="garland-snow">❄</span><span class="garland-bauble red"></span><span class="garland-star">✦</span>
+</div>
+  <div class="sponsor-kicker">THE SANTA VILLAGE <span>✦</span> CHRISTMAS MARKET 2026</div>
+  <h2>Our Sponsors <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" width="100" height="100"></use></svg></h2>
+  <p>A special thank you to the partners who make The Santa Village possible.</p>
+
+  <div class="sponsor-tiers">
+    <section class="sponsor-tier diamond" aria-labelledby="diamond-title">
+      <div class="tier-heading"><span class="tier-icon">✦</span><div><h3 id="diamond-title">Diamond Sponsors</h3><p>Our most valued partners — the stars of The Santa Village</p></div></div>
+      <div class="diamond-wishes">
+        <article class="diamond-wish-row">
+          <div class="diamond-wish-logo"><img src="images/sponsor-logos/diamond-wy-success.png" alt="WY Success logo"></div>
+          <div class="diamond-wish-copy">
+            <div class="wish-eyebrow">A CHRISTMAS MESSAGE <span>✦</span></div>
+            <h4>WY Success Sdn Bhd</h4>
+            <p>We're so glad to meet you at this event! As a proud sponsor, WY Success just wants to walk alongside you for a while. We believe that comfortable clothes make you feel at ease, and healthy eating gives you energy. May the little things you learn here turn into little habits in your daily life—one meal at a time, no rush, and good health will follow naturally.</p>
+          </div>
+          <span class="wish-snowflake" aria-hidden="true">❄</span>
+        </article>
+        <article class="diamond-wish-row">
+          <div class="diamond-wish-logo"><img src="images/sponsor-logos/diamond-chen-fu-cha-yi.png" alt="Chen Fu Cha Yi logo"></div>
+          <div class="diamond-wish-copy">
+            <div class="wish-eyebrow">A CHRISTMAS MESSAGE <span>✦</span></div>
+            <h4>Chen Fu Cha Yi 陈府茶懿</h4>
+            <p>Thank you to everyone who helped bring this celebration to life and to everyone joining us. We’re delighted to support this event and celebrate Christmas with you. We hope you have a wonderful time and take a little of that joy home with you. Merry Christmas!</p>
+          </div>
+          <span class="wish-snowflake" aria-hidden="true">✧</span>
+        </article>
+        <article class="diamond-wish-row">
+          <div class="diamond-wish-logo"><img src="images/sponsor-logos/diamond-lot-19-kopitiam.png" alt="Lot 19 Kopitiam logo"></div>
+          <div class="diamond-wish-copy">
+            <div class="wish-eyebrow">A CHRISTMAS MESSAGE <span>✦</span></div>
+            <h4>Lot 19 Kopitiam</h4>
+            <p>A healthy body is the foundation of a successful life. We hope you’ll put what you’ve learned about nutrition at this event into practice in your daily life, one meal at a time.</p>
+          </div>
+          <span class="wish-snowflake" aria-hidden="true">❄</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="sponsor-tier platinum" aria-labelledby="platinum-title">
+      <div class="tier-heading"><span class="tier-icon">✦</span><div><h3 id="platinum-title">Platinum Sponsors</h3><p>Exceptional partners supporting our village</p></div></div>
+      <div class="sponsor-slots">
+        <article class="sponsor-card"><img src="images/sponsor-logos/platinum-cardpybara.png" alt="Cardpybara sponsor artwork"><h4>Cardpybara <small>(Gold Benefits)</small></h4></article>
+      </div>
+    </section>
+
+    <section class="sponsor-tier gold" aria-labelledby="gold-title">
+      <div class="tier-heading"><span class="tier-icon">★</span><div><h3 id="gold-title">Gold Sponsors</h3><p>Our valued partners</p></div></div>
+      <div class="sponsor-slots">
+        <article class="sponsor-card"><img src="images/sponsor-logos/gold-lucky-cup.png" alt="Lucky Cup sponsor artwork"><h4>Lucky Cup</h4></article>
+        <article class="sponsor-card"><img src="images/sponsor-logos/gold-yang-yang-hong.png" alt="Yang Yang Hong Restaurant sponsor artwork"><h4>Yang Yang Hong Restaurant</h4></article>
+      </div>
+    </section>
+
+    <section class="sponsor-tier classic" aria-labelledby="classic-title">
+      <div class="tier-heading"><span class="tier-icon">❖</span><div><h3 id="classic-title">Classic Sponsors</h3><p>With appreciation for your support</p></div></div>
+      <div class="classic-sponsor-grid">
+        <article class="classic-sponsor-card"><img src="images/sponsor-logos/classic-jj-roll.png" alt="JJ Roll logo"><h4>JJ Roll Sdn Bhd</h4></article>
+        <article class="classic-sponsor-card"><img src="images/sponsor-logos/classic-lee-tech.png" alt="Lee Tech DIY Trading logo"><h4>Lee Tech DIY Trading</h4></article>
+        <article class="classic-sponsor-card"><img src="images/sponsor-logos/classic-xiao-xiang-cha-ji.png" alt="小巷茶记 logo"><h4>小巷茶记</h4></article>
+        <article class="classic-sponsor-card"><img src="images/sponsor-logos/classic-yakiniku.png" alt="Yakiniku logo"><h4>Yakiniku 烤肉の店</h4></article>
+      </div>
+    </section>
+  </div>
+
+  <section class="special-thanks" aria-labelledby="special-thanks-title">
+    <div class="thanks-top-decoration" aria-hidden="true">✦　❄　✧　🎄　✧　❄　✦</div>
+    <div class="special-heading">
+      <span aria-hidden="true">✦</span>
+      <div>
+        <h3 id="special-thanks-title">Special Thanks</h3>
+        <p>With heartfelt appreciation to our supporting friends</p>
+      </div>
+      <span aria-hidden="true">✦</span>
+    </div>
+    <ul class="thanks-list">
+      <li>XMZ Printing</li>
+      <li>Haji Ghani</li>
+      <li>Karim</li>
+      <li>Maha Maju</li>
+      <li>Ghany Corner</li>
+      <li>大家乐美食中心</li>
+      <li>佰味美食坊</li>
+      <li>Asian Delight</li>
+    </ul>
+    <div class="thanks-bottom-decoration" aria-hidden="true">MERRY CHRISTMAS · THANK YOU · MERRY CHRISTMAS</div>
+  </section>
+
+</section>
+
+
+<footer class="christmas-footer">
+  <div class="script">Merry Christmas</div>
+  <p>See you under the clock.</p>
+  <small>✦ The Santa Village 2026 ✦</small>
+</footer>
+
+</main><footer><div class="script">Merry Christmas</div><p>See you under the clock.</p><a href="index.html" class="footer-home">BACK TO HOME ↑</a></footer><script src="script.js"></script></body></html>
