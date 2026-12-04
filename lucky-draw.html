@@ -1,82 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#dce6f7">
-<title>The Santa Village — Christmas Lucky Draw</title>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lucky Draw | The Santa Village 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
 <style>
-:root{
- --winter-blue:#dce7f4;--winter-blue-deep:#a9bfd9;--winter-ink:#34465b;
- --winter-cream:#fffdf6;--winter-gold:#c8aa70;--winter-gold-light:#eadbb8;
- --winter-muted:#7b8795;--winter-shadow:rgba(79,101,130,.14);
+:root {
+  --bg:#dce6f5;
+  --paper:#fbf8ed;
+  --white:#fffdf7;
+  --cream:#f4edda;
+  --wine:#986459;
+  --wine-dark:#795047;
+  --brown:#604c41;
+  --muted:#8b8075;
+  --gold:#d5c49c;
+  --line:#ded4c1;
+  --shadow:0 15px 38px rgba(83,70,59,.12);
 }
-.lucky-winter{padding:clamp(22px,4vw,44px) clamp(12px,3vw,30px);}
-.winter-header{text-align:center;max-width:850px;margin:0 auto 28px;position:relative;}
-.winter-kicker{margin:0;color:#7589a1;font-size:clamp(13px,1.7vw,17px);letter-spacing:4px;text-transform:uppercase;}
-.winter-title{margin:8px 0 4px;color:#536e8b;font:400 clamp(60px,9vw,100px)/.95 'Pinyon Script',cursive;text-shadow:0 2px 0 #fff;}
-.winter-subtitle{margin:8px 0 0;color:#68798c;font-size:clamp(16px,2vw,20px);letter-spacing:1px;}
-.winter-rule{display:flex;align-items:center;justify-content:center;gap:13px;margin:18px auto 0;color:#b69b68;font-size:14px;letter-spacing:4px;}
-.winter-rule:before,.winter-rule:after{content:"";width:min(18vw,130px);height:1px;background:linear-gradient(90deg,transparent,#cbb27f);}
-.winter-rule:after{transform:scaleX(-1)}
-.winter-info{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto 24px;}
-.winter-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;border:1px solid rgba(173,151,111,.36);background:rgba(255,255,255,.62);color:#68798c;font-size:15px;box-shadow:0 3px 9px rgba(75,93,117,.05);}
-.winter-board{position:relative;max-width:960px;margin:0 auto;padding:clamp(24px,4vw,42px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,249,242,.96));border:1px solid rgba(192,173,132,.55);box-shadow:0 16px 36px var(--winter-shadow),inset 0 0 0 5px rgba(255,255,255,.7);overflow:hidden;}
-.winter-board:before{content:"";position:absolute;inset:12px;border:1px solid rgba(195,171,125,.42);border-radius:18px;pointer-events:none;}
-.winter-board:after{content:"✧     ❄       ✧        ❄       ✧";position:absolute;top:20px;left:0;right:0;text-align:center;color:rgba(164,181,200,.48);font-size:18px;letter-spacing:24px;pointer-events:none;}
-.board-intro{position:relative;z-index:1;text-align:center;margin:0 auto 25px;color:#718197;font-size:clamp(15px,1.8vw,18px);letter-spacing:1.2px;}
-.prize-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.2vw,22px);max-width:810px;margin:0 auto;}
-.prize-card{grid-column:span 2;position:relative;display:block;min-width:0;aspect-ratio: .88 / 1;appearance:none;border:0;padding:0;margin:0;background:transparent;cursor:pointer;perspective:1400px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.prize-card:nth-child(4){grid-column:2 / span 2;}
-.prize-card:nth-child(5){grid-column:4 / span 2;}
-.prize-card:focus-visible{outline:3px solid #b69b68;outline-offset:6px;border-radius:18px;}
-.prize-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.72,.2,1);will-change:transform;}
-.prize-card.is-flipped .prize-inner{transform:rotateY(180deg);}
-.prize-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
-.prize-front{background:linear-gradient(155deg,#fffef9 0%,#f6f4eb 100%);border:1px solid #d7c69f;box-shadow:0 8px 18px rgba(76,94,119,.11),inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(196,171,119,.42);color:#566b83;}
-.prize-front:before,.prize-back:before{content:"";position:absolute;inset:10px;border:1px solid rgba(185,161,115,.4);border-radius:11px;pointer-events:none;}
-.prize-front:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(216,229,242,.55),transparent 58%);pointer-events:none;}
-.prize-number{position:absolute;top:17px;left:18px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:1px solid #cbb27f;border-radius:50%;background:#fffdf6;color:#7a8ea5;font-size:20px;font-weight:700;}
-.snowflake{position:relative;z-index:1;color:#9eb2c8;font-size:clamp(38px,5vw,54px);line-height:1;margin-bottom:12px;text-shadow:0 2px 0 #fff;}
-.prize-front-title{position:relative;z-index:1;color:#536d88;font-size:clamp(15px,1.9vw,20px);font-weight:700;letter-spacing:2px;line-height:1.2;text-align:center;}
-.prize-front-caption{position:relative;z-index:1;margin-top:10px;color:#a18d68;font-size:clamp(9px,1.1vw,11px);letter-spacing:2px;text-transform:uppercase;}
-.prize-back{transform:rotateY(180deg);padding:14px 10px 12px;background:linear-gradient(145deg,#fffefa,#f3f1e8);border:1px solid #d1bb89;box-shadow:0 8px 18px rgba(76,94,119,.1),inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(196,171,119,.35);color:#485b70;}
-.prize-back img{position:relative;z-index:1;display:block;width:88%;height:66%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 5px 5px rgba(52,67,84,.1));}
-.prize-back h3{position:relative;z-index:1;margin:8px 0 0;color:#536d88;font-size:clamp(14px,1.8vw,19px);line-height:1.1;text-align:center;}
-.prize-back small{position:relative;z-index:1;margin-top:5px;color:#a18d68;font-size:clamp(8px,1vw,10px);letter-spacing:2px;text-transform:uppercase;}
-.winter-note{text-align:center;margin:22px auto 0;color:#77869a;font-size:clamp(15px,1.8vw,18px);letter-spacing:.7px;}
-.winter-actions{display:flex;justify-content:center;margin:14px auto 0;}
-.winter-reset{border:1px solid #b99e6d;border-radius:999px;padding:9px 25px;background:rgba(255,255,255,.72);color:#61758c;font:700 18px 'Gaegu',cursive;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 12px rgba(76,94,119,.07);transition:background .2s,transform .2s;}
-.winter-reset:hover{background:#fff;transform:translateY(-2px);}
-.winter-signoff{text-align:center;margin:19px 0 0;color:#8b9db0;font-size:16px;letter-spacing:4px;}
-@media(max-width:680px){
- .lucky-winter{padding:18px 10px 28px;}
- .winter-title{font-size:clamp(54px,13vw,78px);}
- .winter-board{padding:26px 14px 24px;border-radius:20px;}
- .winter-board:before{inset:8px;border-radius:14px;}
- .prize-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
- .prize-card{grid-column:auto;aspect-ratio:.84/1;}
- .prize-card:nth-child(4){grid-column:1;}
- .prize-card:nth-child(5){grid-column:2;}
- .prize-number{top:12px;left:12px;width:29px;height:29px;font-size:17px;}
- .snowflake{font-size:36px;margin-bottom:8px;}
- .prize-front-title{font-size:clamp(12px,3.4vw,16px);letter-spacing:1px;}
- .prize-front-caption{font-size:8px;letter-spacing:1px;margin-top:7px;}
- .prize-back{padding:9px 5px;}
- .prize-back img{height:62%;width:92%;}
- .prize-back h3{font-size:clamp(11px,3vw,14px);margin-top:5px;}
- .prize-back small{font-size:7px;letter-spacing:1px;}
+
+* {
+  box-sizing:border-box;
 }
-@media(max-width:360px){.prize-grid{gap:9px}.prize-face{border-radius:13px}.prize-front:before,.prize-back:before{inset:7px}.prize-number{top:9px;left:9px;width:25px;height:25px;font-size:15px}}
-@media(prefers-reduced-motion:reduce){.prize-inner,.winter-reset{transition:none}}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--brown);
+  font-family:'Patrick Hand',cursive;
+  overflow-x:hidden;
+}
+
+nav {
+  position:relative;
+  z-index:30;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px 27px;
+  padding:15px;
+}
+
+nav a {
+  font-size:18px;
+  text-decoration:none;
+  color:#302722;
+  transition:.2s;
+}
+
+nav a:hover {
+  color:var(--wine);
+}
+
+/* SNOW */
+
+#snow-layer {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:50;
+}
+
+.snowflake {
+  position:absolute;
+  top:-30px;
+  left:var(--x);
+  color:white;
+  font-size:var(--size);
+  opacity:var(--opacity);
+  text-shadow:0 0 5px rgba(255,255,255,.9);
+  animation:snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform:translate(0,-5vh) rotate(0deg);
+  }
+  50% {
+    transform:translate(var(--drift),50vh) rotate(180deg);
+  }
+  100% {
+    transform:translate(calc(var(--drift) * -.5),110vh) rotate(360deg);
+  }
+}
+
+/* MAIN */
+
+.page {
+  width:min(1200px,95%);
+  margin:20px auto 55px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:35px 30px 42px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.page:after {
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid rgba(188,169,132,.3);
+  border-radius:17px;
+  pointer-events:none;
+}
+
+/* HEADER */
+
+.header {
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:12px 10px 28px;
+}
+
+.header .eyebrow {
+  letter-spacing:5px;
+  font-size:13px;
+  color:#a28d6c;
+}
+
+.header h1 {
+  font:italic 600 clamp(55px,9vw,88px)/1 'Cormorant Garamond',serif;
+  color:var(--wine-dark);
+  margin:13px 0;
+}
+
+.header p {
+  font-size:21px;
+  color:var(--muted);
+  margin:0;
+}
+
+.header-details {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.header-details span {
+  border:1px solid var(--line);
+  background:#fffdf7;
+  border-radius:30px;
+  padding:8px 16px;
+  font-size:15px;
+  color:#786c60;
+}
+
+/* HOUSE */
+
+.house-area {
+  position:relative;
+  max-width:920px;
+  margin:30px auto 0;
+  padding-top:0;
+}
+
+.roof {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:210px;
+  margin-bottom:-3px;
+}
+
+.roof svg {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.house-body {
+  position:relative;
+  z-index:2;
+  margin-top:-2px;
+  padding:0 30px 38px;
+  background:
+    radial-gradient(circle at 15% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px),
+    radial-gradient(circle at 80% 60%,rgba(255,255,255,.1) 0 2px,transparent 3px),
+    linear-gradient(145deg,#a97668,#966358 65%,#89574e);
+  background-size:140px 140px,190px 190px,auto;
+  border-left:5px solid #f8f1e3;
+  border-right:5px solid #f8f1e3;
+  border-bottom:5px solid #f8f1e3;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 15px 28px rgba(89,64,55,.13);
+}
+
+/* SIGN */
+
+.house-sign {
+  position:relative;
+  z-index:4;
+  width:max-content;
+  max-width:95%;
+  margin:-3px auto 30px;
+  transform:translateY(-1px);
+  padding:12px 34px;
+  background:#fbf4df;
+  border:1px solid #d9c69e;
+  box-shadow:0 5px 15px rgba(75,53,43,.1);
+  text-align:center;
+  color:#5b473d;
+  font-size:27px;
+  letter-spacing:3px;
+}
+
+/* HOUSE DECORATION */
+
+.house-decoration {
+  position:absolute;
+  color:#f2e4c5;
+  opacity:.8;
+  font-size:22px;
+  pointer-events:none;
+}
+
+.decor-one {left:5%;top:23%}
+.decor-two {right:5%;top:30%}
+.decor-three {left:7%;bottom:18%}
+.decor-four {right:7%;bottom:17%}
+
+/* PRIZE GRID */
+
+.prize-grid {
+  position:relative;
+  z-index:4;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:23px;
+  max-width:790px;
+  margin:0 auto;
+}
+
+/* FLIP DOORS */
+
+.prize-card {
+  height:240px;
+  perspective:1100px;
+  cursor:pointer;
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.card-inner {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.2,.75,.25,1);
+}
+
+.prize-card.revealed .card-inner {
+  transform:rotateY(180deg);
+}
+
+.card-face {
+  position:absolute;
+  inset:0;
+  border-radius:13px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+  border:3px solid #f8f0dd;
+  box-shadow:
+    0 8px 17px rgba(60,43,35,.18),
+    inset 0 0 0 1px #d5c39d;
+}
+
+/* FRONT */
+
+.card-front {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:16px 10px;
+  color:#634b40;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 9px,transparent 9px 18px),
+    linear-gradient(145deg,#fff8e8,#efe2c5);
+}
+
+.card-front:before {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(163,126,94,.45);
+  border-radius:8px;
+}
+
+.card-number {
+  position:absolute;
+  top:11px;
+  left:14px;
+  font:700 31px 'Cormorant Garamond',serif;
+  color:#986154;
+}
+
+.gift-icon {
+  font-size:46px;
+  margin-bottom:9px;
+  filter:drop-shadow(0 3px 2px rgba(110,73,54,.1));
+  transition:transform .3s;
+}
+
+.prize-card:hover .gift-icon {
+  transform:translateY(-5px) scale(1.08);
+}
+
+.card-front h3 {
+  margin:0;
+  font-size:24px;
+  font-weight:400;
+  line-height:1.1;
+}
+
+.card-front small {
+  margin-top:12px;
+  letter-spacing:2px;
+  font-size:12px;
+  color:#998471;
+}
+
+.door-knob {
+  position:absolute;
+  right:-6px;
+  top:48%;
+  width:19px;
+  height:39px;
+  background:#a66c5e;
+  border:3px solid #f8f0dd;
+  border-radius:20px;
+}
+
+/* BACK */
+
+.card-back {
+  transform:rotateY(180deg);
+  background:#fffdf6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:13px;
+  text-align:center;
+}
+
+.product-image {
+  width:100%;
+  height:132px;
+  object-fit:contain;
+  display:block;
+  transition:transform .4s;
+}
+
+.prize-card.revealed:hover .product-image {
+  transform:scale(1.06);
+}
+
+.card-back h3 {
+  font-size:24px;
+  line-height:1.05;
+  font-weight:400;
+  margin:7px 0 4px;
+  color:#674e43;
+}
+
+.card-back small {
+  letter-spacing:2px;
+  color:#a18d70;
+  font-size:12px;
+}
+
+/* INSTRUCTIONS */
+
+.instruction {
+  position:relative;
+  z-index:3;
+  text-align:center;
+  margin:26px auto 12px;
+  color:#f8edd9;
+  font-size:20px;
+  letter-spacing:1px;
+}
+
+.actions {
+  position:relative;
+  z-index:3;
+  text-align:center;
+  margin-top:20px;
+}
+
+.reset-btn {
+  border:1px solid #d6c39e;
+  border-radius:30px;
+  padding:11px 25px;
+  background:#fffaf0;
+  color:#71564a;
+  font:18px 'Patrick Hand',cursive;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.reset-btn:hover {
+  background:#eee4d1;
+  transform:translateY(-2px);
+}
+
+.handle-note {
+  text-align:center;
+  margin:23px 0 0;
+  font-size:17px;
+  color:#f4e8d4;
+  letter-spacing:3px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align:center;
+  padding:30px 10px 5px;
+  color:#82766c;
+  font-size:17px;
+}
+
+.footer strong {
+  display:block;
+  font:italic 34px 'Cormorant Garamond',serif;
+  color:var(--wine);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  .page {
+    padding:26px 14px 30px;
+  }
+
+  .roof {
+    height:145px;
+  }
+
+  .house-body {
+    padding:0 15px 28px;
+  }
+
+  .prize-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .prize-card {
+    height:205px;
+  }
+
+  .product-image {
+    height:105px;
+  }
+
+  .card-front h3,
+  .card-back h3 {
+    font-size:21px;
+  }
+
+  .house-sign {
+    font-size:22px;
+    padding:10px 20px;
+    margin-bottom:22px;
+  }
+
+  .header p {
+    font-size:18px;
+  }
+
+  nav {
+    gap:10px 16px;
+  }
+
+  nav a {
+    font-size:16px;
+  }
+}
+
+@media(max-width:390px) {
+  .prize-card {
+    height:185px;
+  }
+
+  .card-front h3,
+  .card-back h3 {
+    font-size:19px;
+  }
+
+  .product-image {
+    height:88px;
+  }
+
+  .gift-icon {
+    font-size:36px;
+  }
+
+  .house-body {
+    padding-left:10px;
+    padding-right:10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .snowflake {
+    animation:none;
+    display:none;
+  }
+
+  .card-inner {
+    transition:none;
+  }
+}
 </style>
 </head>
+
 <body>
-<nav aria-label="Main navigation">
+
+<div id="snow-layer" aria-hidden="true"></div>
+
+<nav>
   <a href="index.html">Home</a>
-  <a href="activities.html">Activities &amp; Schedule</a>
+  <a href="activities.html">Activities</a>
   <a href="booths.html">Booths</a>
   <a href="floor-plan.html">Floor plan</a>
   <a href="committee.html">Committee</a>
@@ -85,58 +548,286 @@
   <a href="lucky-draw.html">Lucky draw</a>
   <a href="rules.html">Rules</a>
 </nav>
-<main>
-<section class="slide stars lucky-winter" id="lucky-draw">
- <header class="winter-header">
-  <p class="winter-kicker">THE SANTA VILLAGE · 2026</p>
-  <h1 class="winter-title">Lucky Draw</h1>
-  <p class="winter-subtitle">A little winter wonder. A beautiful surprise.</p>
-  <div class="winter-rule">✧ MERRY &amp; BRIGHT ✧</div>
- </header>
- <div class="winter-info">
-  <span class="winter-pill">❄ 4 December 2026</span>
-  <span class="winter-pill">✧ Five special prizes</span>
-  <span class="winter-pill">Tap a card to reveal</span>
- </div>
- <div class="winter-board">
-  <p class="board-intro">Choose a gift and discover your Christmas surprise.</p>
-  <div class="prize-grid">
-   <button class="prize-card" type="button" aria-label="Reveal first prize" aria-pressed="false">
-    <span class="prize-inner"><span class="prize-face prize-front"><span class="prize-number">1</span><span class="snowflake">❄</span><span class="prize-front-title">FIRST PRIZE</span><span class="prize-front-caption">A special surprise</span></span><span class="prize-face prize-back"><img src="images/prizes-hd/prize-1-dji.webp" alt="DJI LITO 1 drone"><h3>DJI LITO 1</h3><small>FIRST PRIZE</small></span></span>
-   </button>
-   <button class="prize-card" type="button" aria-label="Reveal second prize" aria-pressed="false">
-    <span class="prize-inner"><span class="prize-face prize-front"><span class="prize-number">2</span><span class="snowflake">✧</span><span class="prize-front-title">SECOND PRIZE</span><span class="prize-front-caption">A special surprise</span></span><span class="prize-face prize-back"><img src="images/prizes-hd/prize-2-instax.webp" alt="Instax Mini 13 camera"><h3>Instax Mini 13</h3><small>SECOND PRIZE</small></span></span>
-   </button>
-   <button class="prize-card" type="button" aria-label="Reveal third prize" aria-pressed="false">
-    <span class="prize-inner"><span class="prize-face prize-front"><span class="prize-number">3</span><span class="snowflake">❄</span><span class="prize-front-title">THIRD PRIZE</span><span class="prize-front-caption">A special surprise</span></span><span class="prize-face prize-back"><img src="images/prizes-hd/prize-4-baseus.webp" alt="Baseus GoTrip DT1"><h3>Baseus GoTrip DT1</h3><small>THIRD PRIZE</small></span></span>
-   </button>
-   <button class="prize-card" type="button" aria-label="Reveal fourth prize" aria-pressed="false">
-    <span class="prize-inner"><span class="prize-face prize-front"><span class="prize-number">4</span><span class="snowflake">✧</span><span class="prize-front-title">FOURTH PRIZE</span><span class="prize-front-caption">A special surprise</span></span><span class="prize-face prize-back"><img src="images/prizes-hd/prize-5-merch.webp" alt="Merch Set"><h3>Merch Set</h3><small>FOURTH PRIZE</small></span></span>
-   </button>
-   <button class="prize-card" type="button" aria-label="Reveal fifth prize" aria-pressed="false">
-    <span class="prize-inner"><span class="prize-face prize-front"><span class="prize-number">5</span><span class="snowflake">❄</span><span class="prize-front-title">FIFTH PRIZE</span><span class="prize-front-caption">A special surprise</span></span><span class="prize-face prize-back"><img src="images/prizes-hd/prize-6-bag.webp" alt="Merch Set bag"><h3>Merch Set</h3><small>FIFTH PRIZE</small></span></span>
-   </button>
-  </div>
-  <p class="winter-note">Tap any revealed card again to turn it back.</p>
-  <div class="winter-actions"><button class="winter-reset" type="button" id="resetDraw">↻ Start Again</button></div>
-  <p class="winter-signoff">✧ @THESANTAVILLAGE ✧</p>
- </div>
-</section>
+
+<main class="page">
+
+  <header class="header">
+    <div class="eyebrow">THE SANTA VILLAGE · 2026</div>
+    <h1>Lucky Draw</h1>
+    <p>A little Christmas magic is waiting behind every door.</p>
+
+    <div class="header-details">
+      <span>❄ 4 December 2026</span>
+      <span>✦ Six Special Prizes</span>
+      <span>🎁 Gift House</span>
+    </div>
+  </header>
+
+  <section class="house-area">
+
+    <!-- CHRISTMAS ROOF -->
+    <div class="roof">
+      <svg viewBox="0 0 920 210" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="roofColor" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b98172"/>
+            <stop offset="100%" stop-color="#936156"/>
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M75 210 L460 5 L845 210 Z"
+          fill="url(#roofColor)"
+          stroke="#f8f0dd"
+          stroke-width="7"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M103 203 L460 22 L817 203"
+          fill="none"
+          stroke="#e8d7b9"
+          stroke-width="2"
+        />
+
+        <path
+          d="M55 207 Q90 195 120 208 Q150 192 180 207
+             Q210 194 240 207 Q270 193 300 207
+             Q330 194 360 207 Q390 194 420 207
+             Q450 194 480 207 Q510 194 540 207
+             Q570 194 600 207 Q630 194 660 207
+             Q690 194 720 207 Q750 194 780 207
+             Q810 194 840 207 Q870 195 895 207"
+          fill="none"
+          stroke="#fff9eb"
+          stroke-width="10"
+          stroke-linecap="round"
+        />
+
+        <text x="460" y="135"
+          text-anchor="middle"
+          fill="#fff5df"
+          font-size="21"
+          letter-spacing="5"
+          font-family="Georgia">
+          CHRISTMAS
+        </text>
+
+        <text x="460" y="165"
+          text-anchor="middle"
+          fill="#f3e4ca"
+          font-size="13"
+          letter-spacing="3"
+          font-family="Georgia">
+          GIFT HOUSE
+        </text>
+      </svg>
+    </div>
+
+    <!-- HOUSE BODY -->
+    <div class="house-body">
+
+      <div class="house-decoration decor-one">✧</div>
+      <div class="house-decoration decor-two">✦</div>
+      <div class="house-decoration decor-three">❄</div>
+      <div class="house-decoration decor-four">✧</div>
+
+      <div class="house-sign">
+        Lucky in Da House
+      </div>
+
+      <div class="prize-grid">
+
+        <!-- FIRST PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal first prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">1</span>
+              <div class="gift-icon">🎁</div>
+              <h3>First Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/dji-lito1.webp" alt="DJI LITO 1" loading="lazy">
+              <h3>DJI LITO 1</h3>
+              <small>FIRST PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECOND PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal second prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">2</span>
+              <div class="gift-icon">🎁</div>
+              <h3>Second Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/instax-mini13.webp" alt="Instax Mini 13" loading="lazy">
+              <h3>Instax Mini 13</h3>
+              <small>SECOND PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- THIRD PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal third prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">3</span>
+              <div class="gift-icon">🎁</div>
+              <h3>Third Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/oppo-bubble.webp" alt="OPPO Bubble" loading="lazy">
+              <h3>OPPO Bubble</h3>
+              <small>THIRD PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOURTH PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal fourth prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">4</span>
+              <div class="gift-icon">🎁</div>
+              <h3>Fourth Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/baseus-gotrip.webp" alt="Baseus GoTrip DT1" loading="lazy">
+              <h3>Baseus GoTrip DT1</h3>
+              <small>FOURTH PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIFTH PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal fifth prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">5</span>
+              <div class="gift-icon">🎁</div>
+              <h3>Fifth Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/merch-set.webp" alt="Merch Set" loading="lazy">
+              <h3>Merch Set</h3>
+              <small>FIFTH PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIXTH PRIZE -->
+        <div class="prize-card" role="button" tabindex="0" aria-label="Reveal sixth prize" aria-pressed="false">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <span class="card-number">6</span>
+              <div class="gift-icon">🎁</div>
+              <h3>Sixth Prize</h3>
+              <small>TAP TO REVEAL</small>
+              <span class="door-knob"></span>
+            </div>
+            <div class="card-face card-back">
+              <img class="product-image" src="images/lucky-draw/merch-bag.webp" alt="Merch Set Bag" loading="lazy">
+              <h3>Merch Set</h3>
+              <small>SIXTH PRIZE</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="instruction">
+        ✧ Open a little door and discover your Christmas gift ✧
+      </p>
+
+      <div class="actions">
+        <button class="reset-btn" id="resetCards">
+          ↻ Start Again
+        </button>
+      </div>
+
+      <p class="handle-note">@thesantavillage</p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Merry Christmas</strong>
+    A little Christmas magic. A lovely surprise.
+  </footer>
+
 </main>
-<footer>
-  <div class="script">Merry Christmas</div>
-  <p>See you under the clock.</p>
-  <a href="index.html" class="footer-home">BACK TO HOME ↑</a>
-</footer>
+
 <script>
-const prizeCards=[...document.querySelectorAll('.prize-card')];
-prizeCards.forEach(card=>card.addEventListener('click',()=>{
- const flipped=card.classList.toggle('is-flipped');
- card.setAttribute('aria-pressed',String(flipped));
-}));
-document.getElementById('resetDraw').addEventListener('click',()=>{
- prizeCards.forEach(card=>{card.classList.remove('is-flipped');card.setAttribute('aria-pressed','false');});
+/* CARD FLIP */
+
+const cards = document.querySelectorAll('.prize-card');
+
+function flipCard(card) {
+  const opened = card.classList.toggle('revealed');
+  card.setAttribute('aria-pressed', String(opened));
+}
+
+cards.forEach(card => {
+  card.addEventListener('click', () => flipCard(card));
+
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      flipCard(card);
+    }
+  });
 });
+
+/* RESET */
+
+document.getElementById('resetCards').addEventListener('click', () => {
+  cards.forEach(card => {
+    card.classList.remove('revealed');
+    card.setAttribute('aria-pressed', 'false');
+  });
+});
+
+/* SNOW */
+
+(() => {
+  const layer = document.getElementById('snow-layer');
+  if (!layer) return;
+
+  const count = window.innerWidth < 600 ? 35 : 65;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+
+    flake.className = 'snowflake';
+    flake.textContent = Math.random() > .5 ? '❄' : '❅';
+
+    flake.style.setProperty('--x', Math.random() * 100 + '%');
+    flake.style.setProperty('--size', (7 + Math.random() * 12) + 'px');
+    flake.style.setProperty('--opacity', .35 + Math.random() * .55);
+    flake.style.setProperty('--duration', (8 + Math.random() * 10) + 's');
+    flake.style.setProperty('--delay', (-Math.random() * 16) + 's');
+    flake.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
+
+    fragment.appendChild(flake);
+  }
+
+  layer.appendChild(fragment);
+})();
 </script>
+
 </body>
 </html>
