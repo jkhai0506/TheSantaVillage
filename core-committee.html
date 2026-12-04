@@ -1,131 +1,402 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Core Committee | The Santa Village 2026</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --pine:#8a766b;
-  --pine-deep:#e9e3d5;
   --cream:#fbf8ed;
   --paper:#fffdf6;
   --gold:#d8c99e;
-  --gold-soft:#eee8d8;
   --ink:#302722;
   --muted:#82796f;
   --wine:#a66f63;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#dce6f5;color:var(--ink);font-family:'Patrick Hand',cursive}
-nav{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,28px);
-  padding:15px 18px;background:#dce6f5;
+
+* {
+  box-sizing:border-box;
 }
-nav a{color:#302722;text-decoration:none;font-size:18px;letter-spacing:.4px}
-nav a:hover{color:#9a6e62}
-.page-shell{max-width:1320px;margin:24px auto 60px;padding:0 24px}
-.hero{
-  position:relative;overflow:hidden;isolation:isolate;
-  min-height:260px;padding:54px 30px 48px;text-align:center;
-  color:#4b4039;background:
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:#dce6f5;
+  color:var(--ink);
+  font-family:'Patrick Hand',cursive;
+}
+
+/* NAVIGATION */
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:clamp(12px,2vw,28px);
+  padding:15px 18px;
+  background:#dce6f5;
+  position:relative;
+  z-index:30;
+}
+
+nav a {
+  color:#302722;
+  text-decoration:none;
+  font-size:18px;
+  letter-spacing:.4px;
+}
+
+nav a:hover {
+  color:#9a6e62;
+}
+
+/* PAGE */
+.page-shell {
+  max-width:1320px;
+  margin:24px auto 60px;
+  padding:0 24px;
+}
+
+/* HERO */
+.hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:260px;
+  padding:54px 30px 48px;
+  text-align:center;
+
+  color:#4b4039;
+
+  background:
     radial-gradient(circle at 15% 20%,rgba(185,190,204,.18) 0 1px,transparent 2px),
     radial-gradient(circle at 82% 75%,rgba(216,201,158,.20) 0 1px,transparent 2px),
     linear-gradient(135deg,#f8f5eb,#f2eedf 60%,#e9e6dc);
+
   background-size:38px 38px,54px 54px,auto;
-  border:1px solid #d8d0bd;box-shadow:0 12px 30px rgba(87,78,67,.08);
+  border:1px solid #d8d0bd;
+  box-shadow:0 12px 30px rgba(87,78,67,.08);
 }
-.hero:before,.hero:after{content:"✦";position:absolute;color:var(--gold);font-size:22px;opacity:.85}
-.hero:before{left:7%;top:22%}.hero:after{right:8%;bottom:20%}
-.eyebrow{font:700 13px 'Patrick Hand',cursive;letter-spacing:4px;color:#9b8b70;text-transform:uppercase}
-.hero h1{font:600 clamp(48px,8vw,86px)/.95 'Cormorant Garamond',serif;margin:14px 0 12px;letter-spacing:.3px}
-.hero p{font-size:21px;letter-spacing:1.5px;margin:0;color:#786e61}
-.hero-rule{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:26px;color:var(--gold);font-size:14px;letter-spacing:3px}
-.hero-rule:before,.hero-rule:after{content:"";height:1px;width:min(13vw,130px);background:linear-gradient(90deg,transparent,var(--gold))}
-.hero-rule:after{transform:scaleX(-1)}
-.intro{text-align:center;padding:34px 12px 26px}
-.intro .kicker{font-size:17px;color:#9a6e62;letter-spacing:3px;text-transform:uppercase}
-.intro h2{font:600 clamp(32px,5vw,48px)/1.05 'Cormorant Garamond',serif;margin:7px 0 10px;color:#6f6259}
-.intro p{font-size:20px;color:var(--muted);margin:0}
-.photo-frame{
-  position:relative;max-width:1160px;margin:0 auto;padding:14px;
+
+.hero:before,
+.hero:after {
+  content:"✦";
+  position:absolute;
+  color:var(--gold);
+  font-size:22px;
+  opacity:.85;
+}
+
+.hero:before {
+  left:7%;
+  top:22%;
+}
+
+.hero:after {
+  right:8%;
+  bottom:20%;
+}
+
+.eyebrow {
+  font:700 13px 'Patrick Hand',cursive;
+  letter-spacing:4px;
+  color:#9b8b70;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font:600 clamp(48px,8vw,86px)/.95 'Cormorant Garamond',serif;
+  margin:14px 0 12px;
+  letter-spacing:.3px;
+}
+
+.hero p {
+  font-size:21px;
+  letter-spacing:1.5px;
+  margin:0;
+  color:#786e61;
+}
+
+.hero-rule {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin-top:26px;
+  color:var(--gold);
+  font-size:14px;
+  letter-spacing:3px;
+}
+
+.hero-rule:before,
+.hero-rule:after {
+  content:"";
+  height:1px;
+  width:min(13vw,130px);
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.hero-rule:after {
+  transform:scaleX(-1);
+}
+
+/* INTRO */
+.intro {
+  text-align:center;
+  padding:34px 12px 26px;
+}
+
+.intro .kicker {
+  font-size:17px;
+  color:#9a6e62;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.intro h2 {
+  font:600 clamp(32px,5vw,48px)/1.05 'Cormorant Garamond',serif;
+  margin:7px 0 10px;
+  color:#6f6259;
+}
+
+.intro p {
+  font-size:20px;
+  color:var(--muted);
+  margin:0;
+}
+
+/* PHOTO FRAME */
+.photo-frame {
+  position:relative;
+  max-width:1160px;
+  margin:0 auto;
+  padding:14px;
+
   background:linear-gradient(135deg,#fffdf7,#f7f2e5);
-  border:1px solid #d8d0bd;border-radius:5px;
+  border:1px solid #d8d0bd;
+  border-radius:5px;
   box-shadow:0 12px 30px rgba(87,78,67,.10);
 }
-.photo-frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(180,151,91,.55);pointer-events:none;z-index:1}
-.photo-link{display:block;position:relative;z-index:0;overflow:hidden;background:#e9e4d9}
-.photo-link img{display:block;width:100%;height:auto;max-height:720px;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1); }
-.photo-link:hover img{transform:scale(1.018)}
-.photo-caption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 10px 5px}
-.photo-caption strong{font:600 25px 'Cormorant Garamond',serif;color:#6f6259}
-.photo-caption span{font-size:16px;color:var(--muted);letter-spacing:1px}
-.signature{
-  max-width:900px;margin:36px auto 0;text-align:center;padding:24px 20px;
-  border-top:1px solid rgba(158,135,91,.45);border-bottom:1px solid rgba(158,135,91,.45);
-  color:#9a6e62;font:italic 26px 'Cormorant Garamond',serif;
-}
-.back-wrap{text-align:center;margin:32px 0 0}
-.back-button{
-  display:inline-flex;align-items:center;gap:10px;padding:11px 24px;
-  border:1px solid #c9bea8;border-radius:30px;background:#fffaf0;color:#6f6259;
-  text-decoration:none;font-size:18px;transition:.25s;
-}
-.back-button:hover{background:#eee8dc;color:#4b4039;transform:translateY(-2px)}
-footer{text-align:center;padding:10px 20px 42px;color:#786e61;font-size:19px}
-footer .script{font:italic 36px 'Cormorant Garamond',serif;color:#9a6e62}
-@media(max-width:650px){
- .page-shell{margin:12px auto 38px;padding:0 12px}
- .hero{padding:42px 18px 36px;min-height:220px}
- .hero p{font-size:18px}
- .photo-frame{padding:8px}
- .photo-caption{display:block;text-align:center}
- .photo-caption span{display:block;margin-top:5px}
- nav{gap:10px 16px;padding:12px}
- nav a{font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-/* Gentle snowfall — intentionally subtle to match the existing pastel palette */
+.photo-frame:before {
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(180,151,91,.55);
+  pointer-events:none;
+  z-index:1;
+}
+
+.photo-link {
+  display:block;
+  position:relative;
+  z-index:0;
+  overflow:hidden;
+  background:#e9e4d9;
+}
+
+.photo-link img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:720px;
+  object-fit:contain;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.photo-link:hover img {
+  transform:scale(1.018);
+}
+
+.photo-caption {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px 10px 5px;
+}
+
+.photo-caption strong {
+  font:600 25px 'Cormorant Garamond',serif;
+  color:#6f6259;
+}
+
+.photo-caption span {
+  font-size:16px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+/* QUOTE */
+.signature {
+  max-width:900px;
+  margin:36px auto 0;
+  text-align:center;
+  padding:24px 20px;
+
+  border-top:1px solid rgba(158,135,91,.45);
+  border-bottom:1px solid rgba(158,135,91,.45);
+
+  color:#9a6e62;
+  font:italic 26px 'Cormorant Garamond',serif;
+}
+
+/* BACK BUTTON */
+.back-wrap {
+  text-align:center;
+  margin:32px 0 0;
+}
+
+.back-button {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 24px;
+
+  border:1px solid #c9bea8;
+  border-radius:30px;
+  background:#fffaf0;
+  color:#6f6259;
+
+  text-decoration:none;
+  font-size:18px;
+  transition:.25s;
+}
+
+.back-button:hover {
+  background:#eee8dc;
+  color:#4b4039;
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:10px 20px 42px;
+  color:#786e61;
+  font-size:19px;
+}
+
+footer .script {
+  font:italic 36px 'Cormorant Garamond',serif;
+  color:#9a6e62;
+}
+
+/* =================================
+   CHRISTMAS SNOWFALL EFFECT
+================================= */
+
 #village-snow {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 20;
-  overflow: hidden;
-}
-.snowflake {
-  position: absolute;
-  top: -12px;
-  left: var(--x);
-  color: rgba(255,255,255,var(--opacity, .72));
-  font-size: var(--size, 10px);
-  line-height: 1;
-  text-shadow: 0 1px 2px rgba(160,151,137,.18);
-  user-select: none;
-  will-change: transform;
-  animation: village-snow-fall var(--duration, 13s) linear var(--delay, 0s) infinite;
-}
-@keyframes village-snow-fall {
-  0% { transform: translate3d(0,-4vh,0) rotate(0deg); }
-  50% { transform: translate3d(var(--drift, 18px),52vh,0) rotate(150deg); }
-  100% { transform: translate3d(calc(var(--drift, 18px) * -0.45),108vh,0) rotate(300deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #village-snow { display:none !important; }
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:9999;
 }
 
+.snowflake {
+  position:absolute;
+  top:-30px;
+  left:var(--x);
+
+  color:#ffffff;
+  font-size:var(--size);
+  opacity:var(--opacity);
+
+  text-shadow:
+    0 1px 5px rgba(120,130,145,.35),
+    0 0 3px rgba(255,255,255,.8);
+
+  pointer-events:none;
+  user-select:none;
+  will-change:transform;
+
+  animation:
+    snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+
+  0% {
+    transform:translate3d(0,-5vh,0) rotate(0deg);
+  }
+
+  50% {
+    transform:translate3d(var(--drift),50vh,0) rotate(180deg);
+  }
+
+  100% {
+    transform:translate3d(calc(var(--drift) * -1),110vh,0) rotate(360deg);
+  }
+
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+
+  .page-shell {
+    margin:12px auto 38px;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:42px 18px 36px;
+    min-height:220px;
+  }
+
+  .hero p {
+    font-size:18px;
+  }
+
+  .photo-frame {
+    padding:8px;
+  }
+
+  .photo-caption {
+    display:block;
+    text-align:center;
+  }
+
+  .photo-caption span {
+    display:block;
+    margin-top:5px;
+  }
+
+  nav {
+    gap:10px 16px;
+    padding:12px;
+  }
+
+  nav a {
+    font-size:16px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- SNOW CONTAINER -->
 <div id="village-snow" aria-hidden="true"></div>
 
+<!-- NAVIGATION -->
 <nav aria-label="Main navigation">
   <a href="index.html">Home</a>
   <a href="activities.html">Activities</a>
@@ -139,62 +410,161 @@ footer .script{font:italic 36px 'Cormorant Garamond',serif;color:#9a6e62}
 </nav>
 
 <main class="page-shell">
+
+  <!-- HERO -->
   <header class="hero">
-    <div class="eyebrow">The Santa Village · 2026</div>
+
+    <div class="eyebrow">
+      The Santa Village · 2026
+    </div>
+
     <h1>Core Committee</h1>
+
     <p>The people bringing the village to life.</p>
-    <div class="hero-rule">TOGETHER, WE MAKE THE MAGIC</div>
+
+    <div class="hero-rule">
+      TOGETHER, WE MAKE THE MAGIC
+    </div>
+
   </header>
 
+  <!-- INTRO -->
   <section class="intro">
-    <div class="kicker">Behind the Christmas lights</div>
-    <h2>Meet the team behind it all</h2>
-    <p>One team, one shared vision, and countless little details.</p>
-  </section>
 
-  <section class="photo-frame" aria-label="Core Committee group photograph">
-    <a class="photo-link" href="images/cmt.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Core Committee photo">
-      <img src="images/cmt.webp" alt="The Santa Village 2026 Core Committee group photo" loading="eager" decoding="async">
-    </a>
-    <div class="photo-caption">
-      <strong>✦ The Core Committee ✦</strong>
-      <span>THE HEART OF THE SANTA VILLAGE</span>
+    <div class="kicker">
+      Behind the Christmas lights
     </div>
+
+    <h2>Meet the team behind it all</h2>
+
+    <p>
+      One team, one shared vision, and countless little details.
+    </p>
+
   </section>
 
-  <div class="signature">“The best Christmas memories are made together.”</div>
-  <div class="back-wrap">
-    <a class="back-button" href="committee.html">← Back to Committee</a>
+  <!-- GROUP PHOTO -->
+  <section class="photo-frame" aria-label="Core Committee group photograph">
+
+    <a class="photo-link"
+       href="images/cmt.webp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Open full-size Core Committee photo">
+
+      <img
+        src="images/cmt.webp"
+        alt="The Santa Village 2026 Core Committee group photo"
+        loading="eager"
+        decoding="async"
+      >
+
+    </a>
+
+    <div class="photo-caption">
+
+      <strong>✦ The Core Committee ✦</strong>
+
+      <span>THE HEART OF THE SANTA VILLAGE</span>
+
+    </div>
+
+  </section>
+
+  <!-- QUOTE -->
+  <div class="signature">
+    “The best Christmas memories are made together.”
   </div>
+
+  <!-- BACK -->
+  <div class="back-wrap">
+
+    <a class="back-button" href="committee.html">
+      ← Back to Committee
+    </a>
+
+  </div>
+
 </main>
 
+<!-- FOOTER -->
 <footer>
-  <div class="script">Merry Christmas</div>
+
+  <div class="script">
+    Merry Christmas
+  </div>
+
   See you under the clock.
+
 </footer>
+
+<!-- =================================
+     SNOWFALL JAVASCRIPT
+================================= -->
 
 <script>
 (() => {
-  const layer = document.getElementById('village-snow');
-  if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Keep the effect light: fewer flakes on smaller screens and no external assets.
-  const count = window.innerWidth < 600 ? 22 : 38;
+  const layer = document.getElementById('village-snow');
+
+  if (!layer) return;
+
+  // Number of snowflakes
+  const count = window.innerWidth < 600 ? 45 : 85;
+
   const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < count; i++) {
+
     const flake = document.createElement('span');
+
     flake.className = 'snowflake';
-    flake.textContent = Math.random() > 0.72 ? '✧' : '•';
-    flake.style.setProperty('--x', `${Math.random() * 100}%`);
-    flake.style.setProperty('--size', `${3 + Math.random() * 7}px`);
-    flake.style.setProperty('--opacity', `${0.28 + Math.random() * 0.38}`);
-    flake.style.setProperty('--duration', `${10 + Math.random() * 12}s`);
-    flake.style.setProperty('--delay', `${-Math.random() * 20}s`);
-    flake.style.setProperty('--drift', `${-24 + Math.random() * 48}px`);
+
+    // Different snowflake shapes
+    flake.textContent = Math.random() > 0.5 ? '❄' : '❅';
+
+    // Random horizontal position
+    flake.style.setProperty(
+      '--x',
+      Math.random() * 100 + '%'
+    );
+
+    // Different sizes
+    flake.style.setProperty(
+      '--size',
+      (9 + Math.random() * 13) + 'px'
+    );
+
+    // Different opacity
+    flake.style.setProperty(
+      '--opacity',
+      0.45 + Math.random() * 0.5
+    );
+
+    // Different falling speeds
+    flake.style.setProperty(
+      '--duration',
+      (7 + Math.random() * 9) + 's'
+    );
+
+    // Random starting time
+    flake.style.setProperty(
+      '--delay',
+      (-Math.random() * 15) + 's'
+    );
+
+    // Wind movement
+    flake.style.setProperty(
+      '--drift',
+      (-45 + Math.random() * 90) + 'px'
+    );
+
     fragment.appendChild(flake);
+
   }
+
   layer.appendChild(fragment);
+
 })();
 </script>
 
